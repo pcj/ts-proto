@@ -194,8 +194,8 @@ function parseParameter(parameter: string): Options {
   const options = {} as any;
   options.importMappings = {};
   parameter.split(',').forEach((s) => {
-    if (s.startsWith("M=")) {
-      const pair = s.slice("M=".length).split('=');
+    if (s.startsWith('M=')) {
+      const pair = s.slice('M='.length).split('=');
       const key = pair[0];
       const value = pair[1];
       options.importMappings[key] = value;
@@ -214,6 +214,8 @@ function parseParameter(parameter: string): Options {
   return options;
 }
 
-export function getTsPoetOpts(options: Options): { forceModuleImport?: string[], importMappings: { [key: string]: string } } {
+export function getTsPoetOpts(
+  options: Options
+): { forceModuleImport?: string[]; importMappings: { [key: string]: string } } {
   return { forceModuleImport: ['protobufjs/minimal'], importMappings: options.importMappings };
 }

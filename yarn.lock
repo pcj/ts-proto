@@ -6392,10 +6392,10 @@ ts-node@^9.1.1:
     source-map-support "^0.5.17"
     yn "3.1.1"
 
-ts-poet@^4.11.0:
-  version "4.11.0"
-  resolved "https://registry.yarnpkg.com/ts-poet/-/ts-poet-4.11.0.tgz#5566f499ec767920cc18b977624f084c52e8734a"
-  integrity sha512-OaXnCKsRs0yrc0O7LFhnq/US2DB4Wd313cS+qjG2XMksZ74pF/jvMHkJdURXJiAo4kSahL2N4e8JOdwUjOMNdw==
+ts-poet@^4.12.0:
+  version "4.12.0"
+  resolved "https://registry.yarnpkg.com/ts-poet/-/ts-poet-4.12.0.tgz#84fbd95c30fae3e87c7d4c5f2961a19b45bf645f"
+  integrity sha512-faSedZm8S0ophkGm9VenV3P2e7IoUwReMLzLaBb4JBPsHTk/nuwWj4iQcs3D9bI5bdnTmCq0xnAgj2MU5y4BBQ==
   dependencies:
     lodash "^4.17.15"
     prettier "^2.5.1"

@@ -101,10 +101,10 @@ describe('options', () => {
     expect(options).toMatchObject({ foo: ['one', 'two'] });
   });
 
-  it('can set importMappings', () => {
-    const options = optionsFromParameter('M=./google/protobuf/empty=./external/protobufapis/google/protobuf/empty');
+  it.only('can set importMappings', () => {
+    const options = optionsFromParameter('M=google/protobuf/empty.proto=./external/protobufapis/google/protobuf/empty');
     expect(options).toMatchObject({
-      importMappings: { './google/protobuf/empty': './external/protobufapis/google/protobuf/empty' },
+      importMappings: { 'google/protobuf/empty.proto': './external/protobufapis/google/protobuf/empty' },
     });
   });
 

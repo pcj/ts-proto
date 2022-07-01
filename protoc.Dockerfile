@@ -1,7 +1,7 @@
 # Docker image for protoc
-FROM node:17-alpine3.14
+FROM --platform=linux/arm6 node:17-alpine3.14
 ARG PROTOC_VERSION="3.19.1"
-ARG ARCH="x86_64"
+ARG ARCH="arm64"
 
 RUN apk add bash
 RUN apk add gcompat

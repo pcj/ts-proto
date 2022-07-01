@@ -216,6 +216,6 @@ function parseParameter(parameter: string): Options {
 
 export function getTsPoetOpts(
   options: Options
-): { forceModuleImport?: string[]; importMappings: { [key: string]: string } } {
-  return { forceModuleImport: ['protobufjs/minimal'], importMappings: options.importMappings };
+): { forceModuleImport?: string[] } {
+  return { forceModuleImport: ['protobufjs/minimal'] };
 }

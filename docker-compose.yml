@@ -1,11 +1,12 @@
 version: "3"
 services:
   protoc:
+    platform: linux/amd64
     build:
       context: .
       dockerfile: "protoc.Dockerfile"
       args:
-        - "ARCH=${ARCH:-x86_64}"
+        - "ARCH=${ARCH:-arm64}"
     volumes:
       - ".:/ts-proto"
       - "${PWD:-.}:/host"

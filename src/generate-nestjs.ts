@@ -44,7 +44,11 @@ export function generateNestjsServiceController(
     params.push(code`request: ${requestType(ctx, methodDesc)}`);
     // Use metadata as last argument for interface only configuration
     if (options.addGrpcMetadata) {
-      params.push(code`metadata?: ${Metadata}`);
+      const q = options.addNestjsRestParameter ? '' : '?';
+      params.push(code`metadata${q}: ${Metadata}`);
+    }
+    if (options.addNestjsRestParameter) {
+      params.push(code`...rest: any`);
     }
 
     // Return observable for interface only configuration, passing returnObservable=true and methodDesc.serverStreaming=true

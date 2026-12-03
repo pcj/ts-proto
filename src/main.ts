@@ -1,5 +1,5 @@
 import { code, Code, conditionalOutput, def, imp, joinCode } from 'ts-poet';
-import { DescriptorProto, FieldDescriptorProto, FileDescriptorProto } from 'ts-proto-descriptors';
+import { DescriptorProto, FieldDescriptorProto, FileDescriptorProto, ServiceDescriptorProto } from 'ts-proto-descriptors';
 import {
   basicLongWireType,
   basicTypeName,
@@ -205,6 +205,7 @@ export function generateFile(ctx: Context, fileDesc: FileDescriptorProto): [stri
 
   let hasServerStreamingMethods = false;
   let hasStreamingMethods = false;
+  let mainServiceDesc: ServiceDescriptorProto | undefined = undefined;
 
   visitServices(fileDesc, sourceInfo, (serviceDesc, sInfo) => {
     if (options.nestJs) {
@@ -223,6 +224,21 @@ export function generateFile(ctx: Context, fileDesc: FileDescriptorProto): [stri
       }
 
       chunks.push(code`export const ${serviceConstName} = "${serviceDesc.name}";`);
+
+      if (mainServiceDesc) {
+        throw new Error(`proto file must have only a single service!`);
+      }
+      mainServiceDesc = serviceDesc;
+
+      // export package metadata
+      chunks.push(code`
+      export const ${camelToSnake(fileDesc.package.replace(/\./g, '_'))} = {
+        package: '${fileDesc.package}',
+        protoPath: '${fileDesc.name}',
+        serviceName: '${serviceDesc.name}'
+      } as const;
+      `);
+
     } else {
       const uniqueServices = [...new Set(options.outputServices)].sort();
       uniqueServices.forEach((outputService) => {

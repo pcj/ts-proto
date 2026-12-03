@@ -1,0 +1,1 @@
+M=google/protobuf/empty.proto=./external/com_google_protobuf/google/protobuf/empty

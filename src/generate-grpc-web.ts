@@ -70,7 +70,7 @@ function generateRpcMethod(ctx: Context, serviceDesc: ServiceDescriptorProto, me
       request: ${inputType},
       metadata?: grpc.Metadata,
     ): ${returns} {
-      throw new Error('client-side streaming is not supported');      
+      throw new Error('client-side streaming is not supported');
     }
     `;
   }
